@@ -1,0 +1,13 @@
+{
+  "manifest": {
+    "version": "1.0.0",
+    "algorithm": "SHA-256",
+    "files": {
+      "metadata.json": "4cfb5599be5aeba991fc373091b9f55a1254baec60d8cea72b729421dad712a3",
+      "profiles/electron-density.json": "df0ee18bc6aa9c66dd0e7d348422b440dd022ee8dffb7156461e9a584fe80114",
+      "profiles/electron-temperature.json": "ef8707c896e8caa20a6a68ac315554b0f9baa811e1ac0afdf2b607ef5bc49bc1",
+      "profiles/ion-temperature.json": "1839e4fd8a3fccda10acc15f25c22a4eabd81ef84db4311cfb510d115ddf4360"
+    }
+  },
+  "fingerprint": "3be648b56891d9d28c36acfa07c8821520fbc4b62e4f110416f3b1754fd14a94"
+}

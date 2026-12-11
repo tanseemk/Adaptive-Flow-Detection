@@ -1,0 +1,18 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:profile-archive:1.0.0",
+  "title":"Profile Archive records 1.0.0",
+  "oneOf":[{"$ref":"#/$defs/metadata"},{"$ref":"#/$defs/profile"}],
+  "$defs":{
+    "timestamp":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$","format":"date-time"},
+    "metadata":{"type":"object","required":["run_id","title","created_at","profiles","provenance"],"properties":{
+      "run_id":{"type":"string","minLength":1},"title":{"type":"string","minLength":1},"created_at":{"$ref":"#/$defs/timestamp"},
+      "profiles":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},
+      "provenance":{"type":"array","minItems":1,"items":{"type":"object","required":["actor","action","timestamp"],"properties":{"actor":{"type":"string","minLength":1},"action":{"type":"string","minLength":1},"timestamp":{"$ref":"#/$defs/timestamp"}}}}
+    }},
+    "profile":{"type":"object","required":["run_id","quantity","unit","coordinate_unit","coordinates","values"],"properties":{
+      "run_id":{"type":"string","minLength":1},"quantity":{"enum":["electron_temperature","ion_temperature","electron_density"]},"unit":{"enum":["keV","m^-3"]},"coordinate_unit":{"const":"1"},
+      "coordinates":{"type":"array","minItems":1,"maxItems":10000,"items":{"type":"number"}},"values":{"type":"array","minItems":1,"maxItems":10000,"items":{"type":"number"}}
+    }}
+  }
+}

@@ -1,0 +1,16 @@
+# Python 3.12 / Windows; isolated editable environment freeze, excluding this project.
+# Install dependencies with: python -m pip install -r requirements.lock
+# Then install the local package with: python -m pip install --no-deps -e .
+# Includes pytest for the reproducible test environment; not a hash-verified lock.
+attrs==26.1.0
+colorama==0.4.6
+iniconfig==2.3.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+referencing==0.37.0
+rpds-py==2026.9.1
+typing_extensions==4.16.0

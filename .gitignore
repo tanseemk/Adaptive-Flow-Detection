@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+dist/
+__pycache__/
+.pytest_cache/
+*.tsbuildinfo
+*.egg-info/
+evidence/
+.venv-lock/

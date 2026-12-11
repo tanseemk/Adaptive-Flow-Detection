@@ -1,0 +1,33 @@
+name: Profile Archive package
+on:
+  push:
+    paths: ["project-a-profile-archive/**"]
+  pull_request:
+    paths: ["project-a-profile-archive/**"]
+permissions:
+  contents: read
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: project-a-profile-archive
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: project-a-profile-archive/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pip install --no-deps -e .
+      - run: python -m compileall -q profile_archive tests
+      - run: python -m pytest -q
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev
+        continue-on-error: true

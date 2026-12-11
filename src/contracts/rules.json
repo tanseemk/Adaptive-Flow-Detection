@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "validator": "1.0.0",
+  "limits": {"files":128,"fileBytes":1048576,"totalBytes":8388608,"samples":10000},
+  "units": {"electron_temperature":"keV","ion_temperature":"keV","electron_density":"m^-3"},
+  "rules": [
+    {"id":"ARC-001","severity":"error","title":"Required metadata and timestamp","remediation":"Supply metadata.json with run_id, title, UTC created_at and profile references."},
+    {"id":"ARC-002","severity":"error","title":"Consistent run identifiers","remediation":"Use the metadata run_id in every profile."},
+    {"id":"PRF-001","severity":"error","title":"Coordinate/value length agreement","remediation":"Provide equal, nonempty coordinate and value arrays within sample limits."},
+    {"id":"PRF-002","severity":"error","title":"Strictly increasing coordinates","remediation":"Use finite numeric coordinates in strictly increasing order."},
+    {"id":"PRF-003","severity":"error","title":"Finite numeric measurements","remediation":"Replace missing, nonnumeric or nonfinite measurements."},
+    {"id":"UNT-001","severity":"error","title":"Supported quantity and units","remediation":"Use electron_temperature or ion_temperature in keV; electron_density in m^-3, coordinate_unit 1."},
+    {"id":"REF-001","severity":"error","title":"Contained existing references","remediation":"Use unique archive-relative JSON profile paths without traversal; remove orphan files."},
+    {"id":"PRV-001","severity":"warning","title":"Recorded provenance","remediation":"Record at least one event with actor, action and UTC timestamp. This does not establish authenticity."},
+    {"id":"INT-001","severity":"error","title":"Baseline file integrity","remediation":"Investigate missing, new or mismatched files against an independently protected baseline."}
+  ]
+}

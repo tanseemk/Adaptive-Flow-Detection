@@ -1,0 +1,14 @@
+{
+  "cases":[
+    {"name":"clean","changes":{},"expected":[]},
+    {"name":"missing metadata","remove":["metadata.json"],"changes":{},"expected":["ARC-001"]},
+    {"name":"timestamp","changes":{"metadata.json":{"created_at":"2025-02-30T00:00:00Z"}},"expected":["ARC-001"]},
+    {"name":"run mismatch","changes":{"profiles/electron-temperature.json":{"run_id":"OTHER"}},"expected":["ARC-002"]},
+    {"name":"length","changes":{"profiles/electron-temperature.json":{"values":[1]}},"expected":["PRF-001"]},
+    {"name":"coordinates","changes":{"profiles/electron-temperature.json":{"coordinates":[0,0,0.4,0.6,0.8,1]}},"expected":["PRF-002"]},
+    {"name":"measurements","changes":{"profiles/electron-temperature.json":{"values":[8,null,6,4,2,1]}},"expected":["PRF-003"]},
+    {"name":"units","changes":{"profiles/electron-temperature.json":{"unit":"Celsius"}},"expected":["UNT-001"]},
+    {"name":"reference escape","changes":{"metadata.json":{"profiles":["../outside.json"]}},"expected":["REF-001"]},
+    {"name":"provenance","changes":{"metadata.json":{"provenance":[]}},"expected":["PRV-001"]}
+  ]
+}
